@@ -80,6 +80,22 @@ exists and is the tested version. It is a limit hard-coded in the analyzer
 `shell-version` to silence it: list only versions that were actually tested. Any
 other finding is worth looking at.
 
+## Icon and screenshots
+
+`assets/` holds the icon and the before/after screenshots used by the README and
+the extensions.gnome.org page. They are not part of the zip. The icon is set on
+the extension's page on the site after the upload, not in `metadata.json`.
+
+If your change alters how the Overview looks, regenerate the screenshots:
+
+```bash
+tools/screenshots.sh
+```
+
+It starts an isolated headless GNOME Shell (same requirements as the smoke test),
+so nothing from your desktop appears in the images. Do not commit screenshots of a
+real desktop.
+
 ## Pull requests
 
 - Open the PR into `main`. The branch is protected: changes only land through a

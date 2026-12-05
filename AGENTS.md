@@ -23,6 +23,9 @@ tests/smoke/   # Headless GNOME Shell test (run.sh, measure.js)
 package.json   # Scripts (lint, test, smoke, pack, check). Dev dependencies only.
 eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
 .github/workflows/ci.yml  # Lint + unit tests on PRs and main
+assets/        # Icon (icon.svg, icon.png) and before/after screenshots. For the
+               # README and the extensions.gnome.org page; NOT part of the zip.
+tools/screenshots.sh  # Regenerates assets/screenshots/ from a headless Shell
 metadata.json  # uuid, name, description, shell-version, url, version
 README.md      # Problem, cause, behavior, compatibility, limitations, install
 CONTRIBUTING.md
@@ -118,6 +121,9 @@ Approvals are not required, because a PR author cannot approve their own PR.
 4. **Open a PR** into `main`. The work is not finished until the PR exists.
 
 Changing behavior, supported versions or limitations also updates `README.md`.
+If a change alters how the Overview looks, regenerate the screenshots with
+`tools/screenshots.sh` and commit them. They must come from the headless Shell,
+never from a real desktop, so no personal content ends up in the repository.
 
 ## Releasing
 
