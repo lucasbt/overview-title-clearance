@@ -59,6 +59,27 @@ For layout changes, also look at the Overview in a real session. On Wayland you
 must log out and back in to load new code. Disable other Overview-related
 extensions while testing, and say in the PR which Shell version you used.
 
+## Before uploading to extensions.gnome.org
+
+The upload page suggests running [Shexli](https://pypi.org/project/shexli/), a
+static analyzer for packaging and review issues. It is optional and not part of
+CI. Run it in a throwaway virtualenv on the packed zip:
+
+```bash
+python3 -m venv /tmp/shexli-venv
+/tmp/shexli-venv/bin/pip install -U shexli
+npm run pack
+/tmp/shexli-venv/bin/shexli overview-title-clearance@lucasbt.shell-extension.zip
+```
+
+**Known false positive: `EGO-M-004`** on `shell-version`. Shexli 0.2.1 (the latest
+release when this was written) treats any Shell major version above 50 as an
+"implausible future release", so `"51"` is flagged even though GNOME Shell 51
+exists and is the tested version. It is a limit hard-coded in the analyzer
+(`analyzer/rules/metadata.py`), not a problem with `metadata.json`. Do not lower
+`shell-version` to silence it: list only versions that were actually tested. Any
+other finding is worth looking at.
+
 ## Pull requests
 
 - Open the PR into `main`. The branch is protected: changes only land through a
