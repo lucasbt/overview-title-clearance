@@ -26,6 +26,9 @@ function unscaledStageY(container, localY) {
     return unscaleStageY(p.y, workspace.scale_y, top, workspace.pivot_point.y, workspace.height);
 }
 
+// The overrides below replace prototype methods, so `this` is the Shell object
+// the method is called on (a WindowPreview or a WorkspaceLayout).
+/* eslint-disable no-invalid-this */
 export default class OverviewTitleClearance extends Extension {
     enable() {
         this._injections = new InjectionManager();

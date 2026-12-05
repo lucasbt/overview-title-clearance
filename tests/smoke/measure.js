@@ -36,4 +36,4 @@
     };
     walk(Main.layoutManager.overviewGroup);
     return JSON.stringify(out);
-})()
+})();

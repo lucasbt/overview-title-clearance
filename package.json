@@ -6,8 +6,14 @@
   "type": "module",
   "description": "Development tooling for the Overview Title Clearance GNOME Shell extension",
   "scripts": {
+    "lint": "eslint .",
     "test": "node --test tests/unit/",
     "smoke": "tests/smoke/run.sh",
-    "pack": "gnome-extensions pack --force --extra-source=geometry.js ."
+    "pack": "gnome-extensions pack --force --extra-source=geometry.js .",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.0",
+    "eslint-config-gnome": "https://gitlab.gnome.org/World/javascript/eslint-config-gnome/-/archive/c479d059e8d9ea99c3b53c2ea43abf7fdb05eb51/eslint-config-gnome-c479d059e8d9ea99c3b53c2ea43abf7fdb05eb51.tar.gz"
   }
 }

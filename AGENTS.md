@@ -20,7 +20,8 @@ extension.js   # The extension: overlapHeights override, _adjustSpacingAndPaddin
 geometry.js    # Pure math (unscaleStageY, clearedBottom). No imports, unit-tested.
 tests/unit/    # node:test tests for geometry.js
 tests/smoke/   # Headless GNOME Shell test (run.sh, measure.js)
-package.json   # Only scripts: test, smoke, pack. No runtime dependencies.
+package.json   # Scripts (lint, test, smoke, pack, check). Dev dependencies only.
+eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
 metadata.json  # uuid, name, description, shell-version, url, version
 README.md      # Problem, cause, behavior, compatibility, limitations, install
 CONTRIBUTING.md
@@ -61,11 +62,18 @@ Run all of these before a PR and put the result in the description:
 
 ```bash
 python3 -m json.tool metadata.json > /dev/null   # metadata is valid JSON
-npm test                                         # unit tests (node:test, no dependencies)
+npm run lint                                     # ESLint, GNOME Shell's rules
+npm test                                         # unit tests (node:test)
 npm run smoke                                    # headless GNOME Shell test
 npm run pack                                     # the extension packs cleanly
 ```
 
+- **Lint** uses `eslint-config-gnome` pinned to the same commit as GNOME Shell 51,
+  so the code follows the Shell's style. Fix findings instead of disabling
+  rules; a disable needs a comment saying why (see `no-invalid-this` in
+  `extension.js`). Run `npm install --allow-remote=root` once: npm 11+ refuses
+  remote dependencies by default, and this one is a pinned tarball from
+  gitlab.gnome.org (the package is not on the npm registry).
 - **Unit tests** cover `geometry.js`. Keep Shell-independent logic there so it
   can be tested; `extension.js` should stay a thin layer over it.
 - **Smoke test** (`tests/smoke/run.sh`) starts a private, headless GNOME Shell
