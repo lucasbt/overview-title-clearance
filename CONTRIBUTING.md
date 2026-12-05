@@ -17,7 +17,7 @@ too. Read `AGENTS.md` for the engineering rules; this page covers the process.
 ## Making a change
 
 1. Fork the repository and create a branch from `main`:
-   `feature/…`, `fix/…`, `docs/…` or `chore/…`.
+   `feature/…`, `fix/…`, `docs/…`, `chore/…` or `ci/…`.
 2. Keep the change focused. One concern per pull request.
 3. Follow the rules in `AGENTS.md`. The ones that break things most often:
    - restore every override in `disable()` (use `InjectionManager`);
@@ -34,7 +34,7 @@ too. Read `AGENTS.md` for the engineering rules; this page covers the process.
 npm install --allow-remote=root   # once; see the note below
 python3 -m json.tool metadata.json > /dev/null
 npm run lint      # ESLint with the GNOME Shell rules
-npm test          # unit tests (Node.js 20+)
+npm test          # unit tests (Node.js 24, the version CI uses)
 npm run smoke     # headless GNOME Shell test, about 30 seconds
 npm run pack
 ```
@@ -48,8 +48,8 @@ CI runs the lint and the unit tests on every pull request. It cannot run the
 smoke test (there is no GNOME Shell on the runner), so run that one yourself.
 
 The smoke test starts its own isolated GNOME Shell, so it does not touch your
-running desktop. It needs `gnome-shell`, `gnome-text-editor`, `dbus-run-session`
-and `gdbus`. See "Validation" in `AGENTS.md` for what it checks.
+running desktop. It needs `gnome-shell`, `gnome-text-editor`, `dbus-run-session`,
+`gdbus` and `python3`. See "Validation" in `AGENTS.md` for what it checks.
 
 Put logic that does not need the Shell in `geometry.js` and cover it with a unit
 test. If your change adds a file the extension imports, add it to `--extra-source`
@@ -61,7 +61,9 @@ extensions while testing, and say in the PR which Shell version you used.
 
 ## Pull requests
 
-- Open the PR into `main`.
+- Open the PR into `main`. The branch is protected: changes only land through a
+  pull request, the "Lint and unit tests" check must pass, and PRs are merged with
+  squash (linear history). Nobody can push to `main` directly, admins included.
 - Describe what you changed, why, and how you tested it (version, steps, result).
 - Update `README.md` when you change behavior, supported versions, or known
   limitations. Only list a Shell version in `metadata.json` if you tested it.
