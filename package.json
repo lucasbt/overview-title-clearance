@@ -7,7 +7,7 @@
   "description": "Development tooling for the Overview Title Clearance GNOME Shell extension",
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/*.test.js\"",
     "smoke": "tests/smoke/run.sh",
     "pack": "gnome-extensions pack --force --extra-source=geometry.js .",
     "check": "npm run lint && npm test"
