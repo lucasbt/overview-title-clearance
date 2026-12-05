@@ -92,9 +92,12 @@ gnome-extensions disable overview-title-clearance@lucasbt
 
 ## Install
 
-Download `overview-title-clearance@lucasbt.shell-extension.zip` from the
+Get it from
+[extensions.gnome.org](https://extensions.gnome.org/extension/12178/overview-title-clearance/),
+or install the zip from GitHub: download
+`overview-title-clearance@lucasbt.shell-extension.zip` from the
 [latest release](https://github.com/lucasbt/overview-title-clearance/releases/latest)
-and install it:
+and run:
 
 ```bash
 gnome-extensions install --force overview-title-clearance@lucasbt.shell-extension.zip
