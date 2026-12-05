@@ -35,6 +35,42 @@ It overrides two methods with `InjectionManager` and restores them on disable.
 GNOME Shell 51. It depends on Shell internals (`WorkspaceLayout`,
 `WindowPreview`), so other versions need to be checked before being listed.
 
+**Tested with:** GNOME Shell 51.1, a single monitor, the default GNOME dash at
+the bottom, and these extensions enabled at the same time: Just Perfection 37,
+Blur my Shell 78, AppIndicator, Caffeine, User Themes.
+
+## Known limitations
+
+Anything not listed above is untested. This extension overrides two Shell
+methods, so it can interact with other extensions that change the Overview.
+
+- **Extensions that replace or hide the dash** (Dash to Dock, Dash to Panel,
+  Ubuntu Dock, or hiding the dash in Just Perfection). The extension reads the
+  height of the built-in dash (`Main.overview.dash`). If that dash is hidden or
+  replaced, the reserved space is zero or wrong, and the title can overlap the
+  replacement dock again.
+- **Extensions that patch the same methods** (`WorkspaceLayout._adjustSpacingAndPadding`
+  or `WindowPreview.overlapHeights`), such as other Overview layout or window
+  preview extensions. Both patches run, in the order the extensions were
+  enabled, and the layout can be wrong. Disabling them in a different order than
+  they were enabled can also leave a patch in place until the next login.
+- **Extensions that change workspace scale, spacing or window previews**
+  (workspace thumbnails, window captions, vertical or custom Overview layouts).
+  The extension assumes the stock layout, so the title may sit closer to or
+  farther from the dash than intended.
+- **Multiple monitors.** Only the primary monitor has the dash, but the reserved
+  height is applied to every monitor, so windows on a secondary monitor may be
+  smaller than needed.
+- **Shell updates.** A new GNOME Shell version can change these internals. If
+  the Overview looks wrong after an update, disable the extension and report it.
+
+If the Overview looks wrong, disable this extension first to check whether it is
+the cause:
+
+```bash
+gnome-extensions disable overview-title-clearance@lucasbt
+```
+
 ## Install
 
 From a clone:
