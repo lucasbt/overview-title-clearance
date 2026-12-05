@@ -52,8 +52,9 @@ LICENSE        # GPL-3.0-or-later
    content in the repository.
 7. **`uuid` is permanent.** `overview-title-clearance@lucasbt` identifies the
    extension on extensions.gnome.org. Do not change it.
-8. **`shell-version`.** List only versions that were actually tested, and keep
-   "Tested with" in `README.md` identical to it.
+8. **`shell-version`.** List only versions that were actually tested. `metadata.json`
+   lists the major version (`"51"`); "Tested with" in `README.md` names the exact
+   version tested (`51.1`). Keep both in step.
 9. **License.** GPL-3.0-or-later. Keep the SPDX header at the top of
    `extension.js`.
 
@@ -87,7 +88,10 @@ npm run pack                                     # the extension packs cleanly
   extension is ACTIVE, the Shell logs no JS errors, and no window title is drawn
   over the dash: on workspace 1, after switching to workspace 2 inside the
   Overview, and after reopening. It takes about 30 seconds and needs
-  `gnome-shell`, `gnome-text-editor`, `dbus-run-session` and `gdbus`.
+  `gnome-shell`, `gnome-text-editor`, `dbus-run-session`, `gdbus` and `python3`.
+  `tests/smoke/measure.js` mirrors constants from the Shell's `windowPreview.js`
+  (`ICON_SIZE`, `ICON_OVERLAP`, `ICON_TITLE_SPACING`); re-check them against the
+  Shell version you target.
 - Any new file the extension imports must be added to `--extra-source` in the
   `pack` script and in `tests/smoke/run.sh`, or it will be missing from the
   package and the extension will fail to load.
@@ -102,10 +106,13 @@ errors from the extension. State the Shell version you tested in the PR.
 
 ## Change workflow (mandatory)
 
-Never commit directly to `main`.
+Never commit directly to `main`. The branch is protected on GitHub: a pull
+request is required (admins included), the "Lint and unit tests" check must pass,
+history is linear (squash merge), and force pushes and deletion are blocked.
+Approvals are not required, because a PR author cannot approve their own PR.
 
 1. **Branch** from an up-to-date `origin/main`: `feature/`, `fix/`, `docs/`,
-   `chore/`.
+   `chore/`, `ci/`.
 2. **Commit** with Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 3. **Run the validation above** and put the result in the PR description.
 4. **Open a PR** into `main`. The work is not finished until the PR exists.

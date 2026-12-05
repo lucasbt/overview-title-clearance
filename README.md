@@ -39,8 +39,8 @@ GNOME Shell 51. It depends on Shell internals (`WorkspaceLayout`,
 
 ## Known limitations
 
-Anything other than the tested version is untested. This extension overrides two Shell
-methods, so it can interact with other extensions that change the Overview.
+Anything other than the tested version is untested. This extension overrides two
+Shell methods, so it can interact with other extensions that change the Overview.
 
 - **Extensions that replace or hide the dash** (Dash to Dock, Dash to Panel,
   Ubuntu Dock, or hiding the dash in Just Perfection). The extension reads the
@@ -83,6 +83,11 @@ Log out and back in (Wayland only discovers new extensions at login), then:
 ```bash
 gnome-extensions enable overview-title-clearance@lucasbt
 ```
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the linter, the unit tests
+and the headless smoke test, and [AGENTS.md](AGENTS.md) for the engineering rules.
 
 ## License
 
