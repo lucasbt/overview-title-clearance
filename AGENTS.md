@@ -22,6 +22,7 @@ tests/unit/    # node:test tests for geometry.js
 tests/smoke/   # Headless GNOME Shell test (run.sh, measure.js)
 package.json   # Scripts (lint, test, smoke, pack, check). Dev dependencies only.
 eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
+.github/workflows/ci.yml  # Lint + unit tests on PRs and main
 metadata.json  # uuid, name, description, shell-version, url, version
 README.md      # Problem, cause, behavior, compatibility, limitations, install
 CONTRIBUTING.md
@@ -68,6 +69,10 @@ npm run smoke                                    # headless GNOME Shell test
 npm run pack                                     # the extension packs cleanly
 ```
 
+- **CI** (`.github/workflows/ci.yml`) runs the JSON check, lint and unit tests on
+  every PR and on `main`. It does **not** run the smoke test or the pack: the
+  runner has no GNOME Shell, so run `npm run smoke` and `npm run pack` yourself
+  and report them in the PR. After editing the workflow, run `actionlint`.
 - **Lint** uses `eslint-config-gnome` pinned to the same commit as GNOME Shell 51,
   so the code follows the Shell's style. Fix findings instead of disabling
   rules; a disable needs a comment saying why (see `no-invalid-this` in

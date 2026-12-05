@@ -44,6 +44,9 @@ pinned to the same commit GNOME Shell 51 uses and installed from a tarball on
 gitlab.gnome.org. npm 11+ refuses remote dependencies by default, so the install
 needs `--allow-remote=root` (it only allows what `package.json` itself declares).
 
+CI runs the lint and the unit tests on every pull request. It cannot run the
+smoke test (there is no GNOME Shell on the runner), so run that one yourself.
+
 The smoke test starts its own isolated GNOME Shell, so it does not touch your
 running desktop. It needs `gnome-shell`, `gnome-text-editor`, `dbus-run-session`
 and `gdbus`. See "Validation" in `AGENTS.md` for what it checks.
