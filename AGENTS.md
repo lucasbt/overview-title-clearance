@@ -22,11 +22,12 @@ tests/unit/    # node:test tests for geometry.js
 tests/smoke/   # Headless GNOME Shell test (run.sh, measure.js)
 package.json   # Scripts (lint, test, smoke, pack, check). Dev dependencies only.
 eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
-.github/workflows/ci.yml  # Lint + unit tests on PRs and main
+.github/workflows/ci.yml  # Versions, lint and unit tests on PRs and main
 assets/        # Icon (icon.svg, icon.png) and before/after screenshots. For the
                # README and the extensions.gnome.org page; NOT part of the zip.
 tools/screenshots.sh  # Regenerates assets/screenshots/ from a headless Shell
 metadata.json  # uuid, name, description, shell-version, url, version
+CHANGELOG.md   # Release notes (Keep a Changelog), one section per version
 README.md      # Problem, cause, behavior, compatibility, limitations, install
 CONTRIBUTING.md
 LICENSE        # GPL-3.0-or-later
@@ -53,12 +54,14 @@ LICENSE        # GPL-3.0-or-later
    dependency on the workspace's current on-screen scale.
 6. **No private data.** No paths, usernames or screenshots with personal
    content in the repository.
-7. **`uuid` is permanent.** `overview-title-clearance@lucasbt` identifies the
+7. **Keep `CHANGELOG.md` current.** A PR that changes what users see adds a line
+   under `[Unreleased]`.
+8. **`uuid` is permanent.** `overview-title-clearance@lucasbt` identifies the
    extension on extensions.gnome.org. Do not change it.
-8. **`shell-version`.** List only versions that were actually tested. `metadata.json`
+9. **`shell-version`.** List only versions that were actually tested. `metadata.json`
    lists the major version (`"51"`); "Tested with" in `README.md` names the exact
    version tested (`51.1`). Keep both in step.
-9. **License.** GPL-3.0-or-later. Keep the SPDX header at the top of
+10. **License.** GPL-3.0-or-later. Keep the SPDX header at the top of
    `extension.js`.
 
 ## Validation
@@ -73,8 +76,8 @@ npm run smoke                                    # headless GNOME Shell test
 npm run pack                                     # the extension packs cleanly
 ```
 
-- **CI** (`.github/workflows/ci.yml`) runs the JSON check, lint and unit tests on
-  every PR and on `main`. It does **not** run the smoke test or the pack: the
+- **CI** (`.github/workflows/ci.yml`) runs the JSON check, the version
+  consistency check, lint and unit tests on every PR and on `main`. It does **not** run the smoke test or the pack: the
   runner has no GNOME Shell, so run `npm run smoke` and `npm run pack` yourself
   and report them in the PR. After editing the workflow, run `actionlint`.
 - **Lint** uses `eslint-config-gnome` pinned to the same commit as GNOME Shell 51,
@@ -127,5 +130,41 @@ never from a real desktop, so no personal content ends up in the repository.
 
 ## Releasing
 
-Bump `version` in `metadata.json` (an integer) in the commit that is uploaded to
-extensions.gnome.org. Each upload needs a higher number than the last.
+The project uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
+
+| Change | Bump |
+|---|---|
+| Fix, docs, tests, tooling; no change in what the extension does | PATCH |
+| Behavior change that stays compatible, or support for another Shell version | MINOR |
+| Dropping a supported Shell version, or a change users must react to | MAJOR |
+
+Three version fields exist and mean different things:
+
+- `version-name` in `metadata.json`: the semantic version (`1.0.0`), shown to
+  users. This is the source of truth.
+- `version` in `metadata.json`: an **integer** that extensions.gnome.org requires
+  and increases by 1 on every upload to the site. It is not the semantic version.
+- `version` in `package.json` and `package-lock.json`: kept equal to
+  `version-name`. CI fails when they differ.
+
+Do not touch any of them in a feature or fix PR. A release is its own PR
+(`chore/release-vX.Y.Z`) that:
+
+1. sets `version-name` (and bumps the integer `version` if the zip is going to
+   extensions.gnome.org), and `version` in `package.json` and `package-lock.json`;
+2. moves the `[Unreleased]` entries of `CHANGELOG.md` into a dated
+   `[X.Y.Z]` section and updates the compare links at the bottom;
+3. passes the full validation, including `npm run smoke` and `npm run pack`.
+
+After it is merged, from an up-to-date `main`:
+
+```bash
+git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z
+npm run pack
+gh release create vX.Y.Z overview-title-clearance@lucasbt.shell-extension.zip \
+    --title "vX.Y.Z" --notes "<the CHANGELOG section>"
+```
+
+The zip attached to the release must be built from the tagged commit, and is the
+file to upload to extensions.gnome.org. Tags are `vX.Y.Z`, annotated, and never
+moved or deleted once published.
