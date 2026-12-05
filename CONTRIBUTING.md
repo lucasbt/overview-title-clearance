@@ -104,8 +104,11 @@ real desktop.
 - Describe what you changed, why, and how you tested it (version, steps, result).
 - Update `README.md` when you change behavior, supported versions, or known
   limitations. Only list a Shell version in `metadata.json` if you tested it.
-- Do not edit `version` in `metadata.json` unless the PR is the one being
-  uploaded to extensions.gnome.org.
+- Add a line under `[Unreleased]` in `CHANGELOG.md` when users would notice the
+  change.
+- Do not change `version-name`, `version` or the version in `package.json`. The
+  maintainer does that in a release PR (see "Releasing" in `AGENTS.md`); the
+  project follows [Semantic Versioning](https://semver.org/).
 
 ## License
 

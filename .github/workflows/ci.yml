@@ -32,6 +32,30 @@ jobs:
       - name: Metadata is valid JSON
         run: python3 -m json.tool metadata.json > /dev/null
 
+      # version-name (metadata.json) is the semantic version. package.json and the
+      # lockfile must match it, and CHANGELOG.md must have a section for it.
+      - name: Versions agree
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          meta = json.load(open("metadata.json"))
+          name = meta["version-name"]
+          errors = []
+          if not isinstance(meta["version"], int):
+              errors.append("metadata.json: version must be an integer")
+          pkg = json.load(open("package.json"))["version"]
+          lock = json.load(open("package-lock.json"))
+          for label, value in (("package.json", pkg),
+                               ("package-lock.json", lock["version"]),
+                               ("package-lock.json packages['']", lock["packages"][""]["version"])):
+              if value != name:
+                  errors.append(f"{label} is {value}, but version-name is {name}")
+          if f"## [{name}]" not in open("CHANGELOG.md").read():
+              errors.append(f"CHANGELOG.md has no section for {name}")
+          print("\n".join(errors) or f"versions agree: {name}")
+          sys.exit(1 if errors else 0)
+          PY
+
       - name: Lint
         run: npm run lint
 

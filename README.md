@@ -90,11 +90,18 @@ gnome-extensions disable overview-title-clearance@lucasbt
 
 ## Install
 
-From a clone:
+Download `overview-title-clearance@lucasbt.shell-extension.zip` from the
+[latest release](https://github.com/lucasbt/overview-title-clearance/releases/latest)
+and install it:
 
 ```bash
-gnome-extensions pack --force --extra-source=geometry.js .
 gnome-extensions install --force overview-title-clearance@lucasbt.shell-extension.zip
+```
+
+To build the zip from a clone instead:
+
+```bash
+npm run pack   # same as: gnome-extensions pack --force --extra-source=geometry.js .
 ```
 
 Log out and back in (Wayland only discovers new extensions at login), then:
