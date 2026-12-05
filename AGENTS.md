@@ -25,6 +25,8 @@ eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
 .github/workflows/ci.yml  # Versions, lint and unit tests on PRs and main
 assets/        # Icon (icon.svg, icon.png) and before/after screenshots. For the
                # README and the extensions.gnome.org page; NOT part of the zip.
+               # assets/screenshots/store/ has the captioned copies (1-before.png,
+               # 2-after.png) uploaded to the site; the script does not make them.
 tools/screenshots.sh  # Regenerates assets/screenshots/ from a headless Shell
 metadata.json  # uuid, name, description, shell-version, url, version
 CHANGELOG.md   # Release notes (Keep a Changelog), one section per version

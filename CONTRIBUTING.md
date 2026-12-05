@@ -85,6 +85,9 @@ other finding is worth looking at.
 `assets/` holds the icon and the before/after screenshots used by the README and
 the extensions.gnome.org page. They are not part of the zip. The icon is set on
 the extension's page on the site after the upload, not in `metadata.json`.
+`assets/screenshots/store/` holds the captioned copies for the site, numbered
+(`1-before.png`, `2-after.png`) so they load in that order. If you regenerate the
+screenshots, recreate these from the new ones.
 
 If your change alters how the Overview looks, regenerate the screenshots:
 
