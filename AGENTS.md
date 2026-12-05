@@ -16,7 +16,12 @@ Overview.
 
 ```text
 extension.js   # The extension: overlapHeights override, _adjustSpacingAndPadding
-               # override, unscaledStageY helper
+               # override. Talks to the Shell; not importable outside it.
+geometry.js    # Pure math (unscaleStageY, clearedBottom). No imports, unit-tested.
+tests/unit/    # node:test tests for geometry.js
+tests/smoke/   # Headless GNOME Shell test (run.sh, measure.js)
+package.json   # Scripts (lint, test, smoke, pack, check). Dev dependencies only.
+eslint.config.js  # Same rules as GNOME Shell 51 (eslint-config-gnome)
 metadata.json  # uuid, name, description, shell-version, url, version
 README.md      # Problem, cause, behavior, compatibility, limitations, install
 CONTRIBUTING.md
@@ -53,25 +58,42 @@ LICENSE        # GPL-3.0-or-later
 
 ## Validation
 
-There is no test suite; Shell extensions need a running Shell. Before a PR:
+Run all of these before a PR and put the result in the description:
 
 ```bash
 python3 -m json.tool metadata.json > /dev/null   # metadata is valid JSON
-gnome-extensions pack --force .                  # the extension packs cleanly
+npm run lint                                     # ESLint, GNOME Shell's rules
+npm test                                         # unit tests (node:test)
+npm run smoke                                    # headless GNOME Shell test
+npm run pack                                     # the extension packs cleanly
 ```
 
-Then test it in a real session (Wayland needs a logout/login to load new code):
-
-1. Open the Overview with a single window that fills the workspace: the title
-   must sit above the dash.
-2. Click the thumbnail of workspace 2 and check its window the same way.
-3. Close the Overview, reopen it on workspace 2, and compare.
-4. Open the Overview from workspace 2, then switch to workspace 1.
-5. Disable the extension and confirm the stock behavior returns.
+- **Lint** uses `eslint-config-gnome` pinned to the same commit as GNOME Shell 51,
+  so the code follows the Shell's style. Fix findings instead of disabling
+  rules; a disable needs a comment saying why (see `no-invalid-this` in
+  `extension.js`). Run `npm install --allow-remote=root` once: npm 11+ refuses
+  remote dependencies by default, and this one is a pinned tarball from
+  gitlab.gnome.org (the package is not on the npm registry).
+- **Unit tests** cover `geometry.js`. Keep Shell-independent logic there so it
+  can be tested; `extension.js` should stay a thin layer over it.
+- **Smoke test** (`tests/smoke/run.sh`) starts a private, headless GNOME Shell
+  (own D-Bus and settings, no access to your desktop), installs the **packed**
+  extension, opens two maximized windows on two workspaces, and checks that the
+  extension is ACTIVE, the Shell logs no JS errors, and no window title is drawn
+  over the dash: on workspace 1, after switching to workspace 2 inside the
+  Overview, and after reopening. It takes about 30 seconds and needs
+  `gnome-shell`, `gnome-text-editor`, `dbus-run-session` and `gdbus`.
+- Any new file the extension imports must be added to `--extra-source` in the
+  `pack` script and in `tests/smoke/run.sh`, or it will be missing from the
+  package and the extension will fail to load.
+- The smoke test must fail when it should. When you change it, check that it
+  fails for a no-op extension, for a runtime error in an override, and for a
+  file missing from the package.
+- It does not replace a look at a real session. For layout changes, also check
+  the Overview on your desktop (Wayland needs a logout/login to load new code).
 
 `journalctl --user -b -g "JS ERROR|overview-title-clearance"` must show no
-errors from the extension. State what you tested, and on which Shell version, in
-the PR.
+errors from the extension. State the Shell version you tested in the PR.
 
 ## Change workflow (mandatory)
 

@@ -74,7 +74,7 @@ gnome-extensions disable overview-title-clearance@lucasbt
 From a clone:
 
 ```bash
-gnome-extensions pack --force .
+gnome-extensions pack --force --extra-source=geometry.js .
 gnome-extensions install --force overview-title-clearance@lucasbt.shell-extension.zip
 ```
 
