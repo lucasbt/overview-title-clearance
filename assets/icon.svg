@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Overview Title Clearance</title>
+  <!-- Background -->
+  <rect width="256" height="256" rx="56" fill="#1f2430"/>
+  <!-- Window preview -->
+  <rect x="44" y="36" width="168" height="104" rx="10" fill="#e8ecf4"/>
+  <rect x="44" y="36" width="168" height="22" rx="10" fill="#b8c2d6"/>
+  <rect x="44" y="48" width="168" height="10" fill="#b8c2d6"/>
+  <circle cx="60" cy="47" r="4" fill="#7b879f"/>
+  <circle cx="73" cy="47" r="4" fill="#7b879f"/>
+  <!-- Window title, kept clear of the dash -->
+  <rect x="78" y="150" width="100" height="22" rx="11" fill="#5b9cff"/>
+  <rect x="92" y="158" width="72" height="6" rx="3" fill="#ffffff"/>
+  <!-- Clearance marks -->
+  <path d="M128 176 v12 M122 182 l6 6 6 -6" fill="none" stroke="#5b9cff" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dash -->
+  <rect x="44" y="198" width="168" height="30" rx="15" fill="#3a4256"/>
+  <circle cx="86" cy="213" r="8" fill="#e8ecf4"/>
+  <circle cx="114" cy="213" r="8" fill="#9fb0d0"/>
+  <circle cx="142" cy="213" r="8" fill="#9fb0d0"/>
+  <circle cx="170" cy="213" r="8" fill="#9fb0d0"/>
+</svg>
