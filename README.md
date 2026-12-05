@@ -35,13 +35,11 @@ It overrides two methods with `InjectionManager` and restores them on disable.
 GNOME Shell 51. It depends on Shell internals (`WorkspaceLayout`,
 `WindowPreview`), so other versions need to be checked before being listed.
 
-**Tested with:** GNOME Shell 51.1, a single monitor, the default GNOME dash at
-the bottom, and these extensions enabled at the same time: Just Perfection 37,
-Blur my Shell 78, AppIndicator, Caffeine, User Themes.
+**Tested with:** GNOME Shell 51.1.
 
 ## Known limitations
 
-Anything not listed above is untested. This extension overrides two Shell
+Anything other than the tested version is untested. This extension overrides two Shell
 methods, so it can interact with other extensions that change the Overview.
 
 - **Extensions that replace or hide the dash** (Dash to Dock, Dash to Panel,
