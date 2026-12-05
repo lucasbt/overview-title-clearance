@@ -1,0 +1,55 @@
+# Contributing
+
+Thanks for helping. This extension is intentionally small, so changes should be
+too. Read `AGENTS.md` for the engineering rules; this page covers the process.
+
+## Before you start
+
+- **Bugs:** open an issue with your GNOME Shell version, a screenshot of the
+  Overview, whether other extensions are enabled (especially ones that replace
+  the dash or change the Overview), and the output of
+  `journalctl --user -b -g "JS ERROR|overview-title-clearance"`.
+- **New behavior or support for another Shell version:** open an issue first, so
+  we agree it fits the scope before you write code.
+- **Problems that belong to GNOME Shell itself** should also be reported to the
+  [gnome-shell issue tracker](https://gitlab.gnome.org/GNOME/gnome-shell/-/issues).
+
+## Making a change
+
+1. Fork the repository and create a branch from `main`:
+   `feature/…`, `fix/…`, `docs/…` or `chore/…`.
+2. Keep the change focused. One concern per pull request.
+3. Follow the rules in `AGENTS.md`. The ones that break things most often:
+   - restore every override in `disable()` (use `InjectionManager`);
+   - no logging in committed code;
+   - the layout must not depend on whether a workspace is focused or a
+     scaled neighbour;
+   - do not change the `uuid`.
+4. Commit with [Conventional Commits](https://www.conventionalcommits.org/),
+   for example `fix: keep the title above the dash on secondary monitors`.
+
+## Checking your change
+
+```bash
+python3 -m json.tool metadata.json > /dev/null
+gnome-extensions pack --force .
+```
+
+Then test in a real session, with the five steps listed under "Validation" in
+`AGENTS.md`. On Wayland you must log out and back in to load new code. Disable
+other Overview-related extensions while testing, and say in the PR which Shell
+version you used.
+
+## Pull requests
+
+- Open the PR into `main`.
+- Describe what you changed, why, and how you tested it (version, steps, result).
+- Update `README.md` when you change behavior, supported versions, or known
+  limitations. Only list a Shell version in `metadata.json` if you tested it.
+- Do not edit `version` in `metadata.json` unless the PR is the one being
+  uploaded to extensions.gnome.org.
+
+## License
+
+By contributing you agree that your contribution is licensed under
+GPL-3.0-or-later, the license of this project.
