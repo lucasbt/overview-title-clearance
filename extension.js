@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import Graphene from 'gi://Graphene';
+import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {WindowPreview} from 'resource:///org/gnome/shell/ui/windowPreview.js';
+import {Workspace, WorkspaceLayout} from 'resource:///org/gnome/shell/ui/workspace.js';
+
+// Stage Y of a container-local Y, as if the (inactive) workspace were not
+// scaled down. The Shell measures the free space below the windows from the
+// scaled position, so the layout of a workspace depends on whether it was
+// focused or a peeking neighbour when it was first laid out.
+function unscaledStageY(container, localY) {
+    const p = container.apply_transform_to_point(new Graphene.Point3D({y: localY}));
+
+    let workspace = container;
+    while (workspace && !(workspace instanceof Workspace))
+        workspace = workspace.get_parent();
+
+    if (!workspace || !workspace.scale_y || Math.abs(workspace.scale_y - 1) < 1e-4)
+        return p.y;
+
+    const scale = workspace.scale_y;
+    const [, top] = workspace.get_transformed_position();
+    const pivot = top + scale * workspace.pivot_point.y * workspace.height;
+    return pivot + (p.y - pivot) / scale;
+}
+
+export default class OverviewTitleClearance extends Extension {
+    enable() {
+        this._injections = new InjectionManager();
+
+        // Reserve the dash height so the title stays above the dash.
+        this._injections.overrideMethod(WindowPreview.prototype, 'overlapHeights',
+            original => function (...args) {
+                const [top, bottom] = original.call(this, ...args);
+                const dash = Main.overview.dash;
+                return [top, bottom + (dash?.visible ? dash.height : 0)];
+            });
+
+        // Recompute the bottom padding from the unscaled workspace position.
+        this._injections.overrideMethod(WorkspaceLayout.prototype, '_adjustSpacingAndPadding',
+            original => function (rowSpacing, colSpacing, containerBox) {
+                const y2 = containerBox?.y2;
+                const result = original.call(this, rowSpacing, colSpacing, containerBox);
+
+                const window = this._sortedWindows[0];
+                if (!containerBox || !window || !this._container)
+                    return result;
+
+                const [top, bottom] = window.chromeHeights();
+                const [left, right] = window.chromeWidths();
+                const oversize = Math.max(top, bottom, left, right);
+                const [, bottomOverlap] = window.overlapHeights();
+
+                const monitor = Main.layoutManager.monitors[this._monitorIndex];
+                const free = (monitor.y + monitor.height) -
+                    unscaledStageY(this._container, y2);
+
+                const excess = (bottomOverlap + oversize) - free;
+                containerBox.y2 = excess > 0 ? y2 - excess : y2;
+
+                return result;
+            });
+    }
+
+    disable() {
+        this._injections?.clear();
+        this._injections = null;
+    }
+}
