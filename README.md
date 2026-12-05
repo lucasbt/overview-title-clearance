@@ -9,14 +9,18 @@ Overview.
 
 </div>
 
+<div align="center">
+
 ## Before and after
 
 | Without the extension | With the extension |
-|---|---|
+|:---:|:---:|
 | ![The window title is drawn over the dash](assets/screenshots/before.png) | ![The window title stays above the dash](assets/screenshots/after.png) |
 
 Generated from an isolated headless GNOME Shell 51.1 (see `tools/screenshots.sh`),
 so they contain nothing from a real desktop.
+
+</div>
 
 ## The problem
 
