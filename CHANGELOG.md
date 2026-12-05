@@ -7,6 +7,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
+No change to the extension itself.
+
+### Changed
+
+- README: an animated before/after GIF at the top of the "Before and after"
+  section.
+- Numbered, captioned before/after screenshots for the extensions.gnome.org page
+  (`assets/screenshots/store/`).
+
 ## [1.0.0] - 2026-12-05
 
 First release.
@@ -23,5 +34,6 @@ First release.
 - ESLint with the GNOME Shell rules, and a CI workflow that runs the lint and the
   unit tests.
 
-[Unreleased]: https://github.com/lucasbt/overview-title-clearance/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lucasbt/overview-title-clearance/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/lucasbt/overview-title-clearance/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lucasbt/overview-title-clearance/releases/tag/v1.0.0

@@ -4,6 +4,6 @@
   "description": "Keeps the window title above the dash in the Overview. Fixes the title overlapping the dash when a window fills the workspace, on both the focused and the neighbouring workspaces.",
   "shell-version": ["51"],
   "url": "https://github.com/lucasbt/overview-title-clearance",
-  "version": 1,
-  "version-name": "1.0.0"
+  "version": 2,
+  "version-name": "1.0.1"
 }
