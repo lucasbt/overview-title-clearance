@@ -1,7 +1,13 @@
+<div align="center">
+
+<img src="assets/icon.png" alt="Overview Title Clearance icon" width="128" height="128">
+
 # Overview Title Clearance
 
 A GNOME Shell extension that keeps the window title above the dash in the
 Overview.
+
+</div>
 
 ## Before and after
 
