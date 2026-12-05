@@ -13,6 +13,8 @@ Overview.
 
 ## Before and after
 
+![Animation alternating between the window title drawn over the dash and the title staying above it](assets/screenshots/before-after.gif)
+
 | Without the extension | With the extension |
 |:---:|:---:|
 | ![The window title is drawn over the dash](assets/screenshots/before.png) | ![The window title stays above the dash](assets/screenshots/after.png) |
