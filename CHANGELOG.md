@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README: link to the extension's page on extensions.gnome.org in the install
+  instructions.
+
 ## [1.0.1] - 2026-12-05
 
 No change to the extension itself.
