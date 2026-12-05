@@ -6,6 +6,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {WindowPreview} from 'resource:///org/gnome/shell/ui/windowPreview.js';
 import {Workspace, WorkspaceLayout} from 'resource:///org/gnome/shell/ui/workspace.js';
 
+import {clearedBottom, unscaleStageY} from './geometry.js';
+
 // Stage Y of a container-local Y, as if the (inactive) workspace were not
 // scaled down. The Shell measures the free space below the windows from the
 // scaled position, so the layout of a workspace depends on whether it was
@@ -17,13 +19,11 @@ function unscaledStageY(container, localY) {
     while (workspace && !(workspace instanceof Workspace))
         workspace = workspace.get_parent();
 
-    if (!workspace || !workspace.scale_y || Math.abs(workspace.scale_y - 1) < 1e-4)
+    if (!workspace)
         return p.y;
 
-    const scale = workspace.scale_y;
     const [, top] = workspace.get_transformed_position();
-    const pivot = top + scale * workspace.pivot_point.y * workspace.height;
-    return pivot + (p.y - pivot) / scale;
+    return unscaleStageY(p.y, workspace.scale_y, top, workspace.pivot_point.y, workspace.height);
 }
 
 export default class OverviewTitleClearance extends Extension {
@@ -57,8 +57,7 @@ export default class OverviewTitleClearance extends Extension {
                 const free = (monitor.y + monitor.height) -
                     unscaledStageY(this._container, y2);
 
-                const excess = (bottomOverlap + oversize) - free;
-                containerBox.y2 = excess > 0 ? y2 - excess : y2;
+                containerBox.y2 = clearedBottom(y2, free, bottomOverlap, oversize);
 
                 return result;
             });

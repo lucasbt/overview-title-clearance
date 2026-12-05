@@ -32,13 +32,22 @@ too. Read `AGENTS.md` for the engineering rules; this page covers the process.
 
 ```bash
 python3 -m json.tool metadata.json > /dev/null
-gnome-extensions pack --force .
+npm test          # unit tests, no dependencies (Node.js 20+)
+npm run smoke     # headless GNOME Shell test, about 30 seconds
+npm run pack
 ```
 
-Then test in a real session, with the five steps listed under "Validation" in
-`AGENTS.md`. On Wayland you must log out and back in to load new code. Disable
-other Overview-related extensions while testing, and say in the PR which Shell
-version you used.
+The smoke test starts its own isolated GNOME Shell, so it does not touch your
+running desktop. It needs `gnome-shell`, `gnome-text-editor`, `dbus-run-session`
+and `gdbus`. See "Validation" in `AGENTS.md` for what it checks.
+
+Put logic that does not need the Shell in `geometry.js` and cover it with a unit
+test. If your change adds a file the extension imports, add it to `--extra-source`
+in the `pack` script and in `tests/smoke/run.sh`.
+
+For layout changes, also look at the Overview in a real session. On Wayland you
+must log out and back in to load new code. Disable other Overview-related
+extensions while testing, and say in the PR which Shell version you used.
 
 ## Pull requests
 
