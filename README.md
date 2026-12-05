@@ -52,4 +52,4 @@ gnome-extensions enable overview-title-clearance@lucasbt
 
 ## License
 
-GPL-2.0-or-later.
+GPL-3.0-or-later.

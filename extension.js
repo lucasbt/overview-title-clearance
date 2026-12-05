@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 import Graphene from 'gi://Graphene';
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
